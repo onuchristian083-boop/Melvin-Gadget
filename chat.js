@@ -4,7 +4,7 @@ const messageInput = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-btn");
 
  
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "";
 
 const MAX_USER_MESSAGE_LENGTH = 500;  
 const MAX_HISTORY = 12;               
@@ -35,7 +35,9 @@ if (chatForm && chatMessages && messageInput && sendButton) {
 
     let response;
     try {
-      response = await fetch(`${API_BASE_URL}/api/chat`, {
+      const API_BASE_URL = 'https://melvin-gadget.onrender.com';
+
+response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages }),
