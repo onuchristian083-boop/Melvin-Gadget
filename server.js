@@ -52,17 +52,31 @@ const sendJson = (response, statusCode, data) => {
 
 // Allows the page to call this server when it is opened with VS Code "Go Live"
 // (any port on localhost or 127.0.0.1, e.g. 5500 or 5501).
-const LOCAL_ORIGIN_PATTERN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+// Allow your Vercel website and local development environments.
+const ALLOWED_ORIGINS = [
+  "https://melvingadget.vercel.app",
+  "http://localhost:3000"
+];
+
+const LOCAL_ORIGIN_PATTERN =
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 const applyCors = (request, response) => {
   const origin = request.headers.origin;
-  if (origin && LOCAL_ORIGIN_PATTERN.test(origin)) {
+
+  if (
+    origin &&
+    (ALLOWED_ORIGINS.includes(origin) ||
+      LOCAL_ORIGIN_PATTERN.test(origin))
+  ) {
     response.setHeader("Access-Control-Allow-Origin", origin);
     response.setHeader("Vary", "Origin");
     response.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
     response.setHeader("Access-Control-Allow-Headers", "Content-Type");
   }
 };
+
 
 const readJsonBody = async (request) => {
   if (request.body && typeof request.body === "object" && !Buffer.isBuffer(request.body)) {
