@@ -24,7 +24,6 @@ html {
 }
 
 body {
-    min-width: 320px;
     background: var(--paper);
     color: var(--ink);
     font-family: "Trebuchet MS", sans-serif;
@@ -126,7 +125,8 @@ a {
     width: min(1240px, calc(100% - 48px));
     min-height: 72px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: clamp(16px, 2vw, 32px);
     margin: 0 auto;
 }
 
@@ -189,8 +189,12 @@ a {
     list-style: none;
     font-size: 13px;
      
-    width: 500px;
+    width: min(500px, 100%);
     justify-content: space-around;
+}
+
+.list {
+    flex: 0 0 500px;
 }
 
 .mylist a {
@@ -318,6 +322,7 @@ a {
     align-items: center;
     justify-content: center;
     gap: 8px;
+    margin-left: auto;
     flex: 0 0 auto;
     color: var(--white);
     font-size: 12px;
@@ -2115,6 +2120,8 @@ body[data-page-title="Phones"] .product-card {
 @media (max-width: 900px) {
     .headerwrapper {
         position: relative;
+        justify-content: flex-start;
+        gap: 12px;
     }
 
     .menu-toggle {
@@ -2127,6 +2134,9 @@ body[data-page-title="Phones"] .product-card {
         top: 100%;
         right: 0;
         left: 0;
+        width: 100%;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
         padding: 10px 22px 18px;
         border-top: 1px solid rgba(255, 254, 250, 0.14);
         background: var(--dark);
@@ -2145,6 +2155,8 @@ body[data-page-title="Phones"] .product-card {
     }
 
     .mylist {
+        width: 100%;
+        min-width: 0;
         align-items: stretch;
         flex-direction: column;
         gap: 0;
@@ -2157,6 +2169,14 @@ body[data-page-title="Phones"] .product-card {
     .mylist a {
         display: block;
         padding: 9px 0;
+    }
+
+    .mylist .chatbot-link {
+        display: inline-flex;
+        width: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 0;
     }
 
     .accessory-grid {
@@ -2939,6 +2959,12 @@ body.welcome-loading .welcome-screen {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+.chatbot-link:focus-visible {
+    outline: 2px solid #f6a17d;
+    outline-offset: 3px;
+    border-radius: 50%;
 }
 
 /* @media (max-width: 420px) {
