@@ -34,8 +34,10 @@ if (chatForm && chatMessages && messageInput && sendButton) {
     const messages = [...conversation, { role: "user", content: question }].slice(-MAX_HISTORY);
 
     let response;
+
+          const API_BASE_URL = 'https://melvin-gadget.onrender.com';
     try {
-      const API_BASE_URL = 'https://melvin-gadget.onrender.com';
+
 
 response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
