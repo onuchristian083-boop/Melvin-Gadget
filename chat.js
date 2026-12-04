@@ -3,9 +3,8 @@ const chatMessages = document.querySelector("#chat-box");
 const messageInput = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-btn");
 
- 
-const API_BASE_URL = "";
-
+            const API_BASE_URL = 'https://melvin-gadget.onrender.com';
+            
 const MAX_USER_MESSAGE_LENGTH = 500;  
 const MAX_HISTORY = 12;               
 const REQUEST_TIMEOUT_MS = 60000;
@@ -35,7 +34,7 @@ if (chatForm && chatMessages && messageInput && sendButton) {
 
     let response;
 
-          const API_BASE_URL = 'https://melvin-gadget.onrender.com';
+
     try {
 
 
