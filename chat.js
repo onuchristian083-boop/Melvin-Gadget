@@ -45,12 +45,18 @@ response = await fetch(`${API_BASE_URL}/api/chat`, {
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
     } catch (error) {
-      console.error("Network error:", error);
-      if (error && error.name === "TimeoutError") {
-        throw new Error("The assistant is taking too long. Please try again.");
-      }
-      throw new Error("I can't reach the server right now. Check your connection and try again.");
-    }
+  console.error("Original network error:", error);
+  console.error("Error name:", error?.name);
+  console.error("Error message:", error?.message);
+
+  if (error && error.name === "TimeoutError") {
+    throw new Error("The assistant is taking too long. Please try again.");
+  }
+
+  throw new Error(
+    `Connection failed: ${error?.message || "Unknown network error"}`
+  );
+}
 
      
     const rawText = await response.text();
